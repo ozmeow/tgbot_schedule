@@ -46,7 +46,7 @@ public class UniversityBot extends TelegramLongPollingBot {
         try {
             execute(message);
             System.out.println("✅ Отправлен ответ пользователю " + chatId);
-        } catch(TelegramApiException e) {
+        } catch (TelegramApiException e) {
             System.out.println("❌ Ошибка отправки сообщения: " + e.getMessage());
         }
     }

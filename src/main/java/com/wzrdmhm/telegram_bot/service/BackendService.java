@@ -1,15 +1,12 @@
 package com.wzrdmhm.telegram_bot.service;
 
+import com.wzrdmhm.telegram_bot.dto.BotResponse;
+import com.wzrdmhm.telegram_bot.dto.Command;
+import com.wzrdmhm.telegram_bot.dto.CommandRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.http.HttpHeaders;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Service
 public class BackendService {
@@ -17,30 +14,31 @@ public class BackendService {
     private final String backendUrl = "http://localhost:8080/api";
 
     @Autowired
+    private CommandService commandService;
+
+    @Autowired
     private RestTemplate restTemplate;
 
     public String sendToBackend(Long userId, String message) {
         try {
-            Map<String, Object> requestData = new HashMap<>();
-            requestData.put("userId", userId);
-            requestData.put("message", message);
+            Command command = commandService.parseCommand(message);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
+            CommandRequest request = new CommandRequest(userId, command.getType());
+            request.setParameters(command.getParameters());
 
-            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestData, headers);
-
-            ResponseEntity<Map> response = restTemplate.postForEntity(
-                    backendUrl + "/schedule", request, Map.class);
+            ResponseEntity<BotResponse> response = restTemplate.postForEntity(
+                    backendUrl + "/command",
+                    request,
+                    BotResponse.class
+            );
 
             if (response.getStatusCode().is2xxSuccessful()) {
-                Map<String, Object> responseBody = response.getBody();
-                return (String) responseBody.get("response");
+                return response.getBody().getResponse();
             } else {
-                return "❌ Ошибка соединения с сервером";
+                return "❌ Ошибка сервера";
             }
         } catch (Exception e) {
-            return "❌ Не удалось соединиться с сервером: " + e.getMessage();
+            return "❌ Ошибка: " + e.getMessage();
         }
     }
 }

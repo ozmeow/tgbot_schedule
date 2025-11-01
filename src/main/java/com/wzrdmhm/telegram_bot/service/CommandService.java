@@ -1,8 +1,8 @@
 package com.wzrdmhm.telegram_bot.service;
 
+import com.wzrdmhm.telegram_bot.dto.Command;
 import com.wzrdmhm.telegram_bot.dto.CommandType;
 import org.springframework.stereotype.Service;
-import com.wzrdmhm.telegram_bot.dto.Command;
 
 @Service
 public class CommandService {
@@ -14,12 +14,12 @@ public class CommandService {
             return new Command(CommandType.START);
         } else if (lowerText.startsWith("/help") || lowerText.startsWith("помощь")) {
             return new Command(CommandType.HELP);
-        } else if (lowerText.startsWith("today") || lowerText.startsWith("сегодня") ||
+        } else if (lowerText.startsWith("/today") || lowerText.startsWith("сегодня") ||
                 lowerText.startsWith("расписание сегодня")) {
             Command command = new Command(CommandType.TODAY_SCHEDULE);
             command.addParameters("date", "today");
             return command;
-        } else if (lowerText.startsWith("tomorrow") || lowerText.startsWith("завтра") ||
+        } else if (lowerText.startsWith("/tomorrow") || lowerText.startsWith("завтра") ||
                 lowerText.startsWith("расписание завтра")) {
             Command command = new Command(CommandType.TOMORROW_SCHEDULE);
             command.addParameters("date", "tomorrow");

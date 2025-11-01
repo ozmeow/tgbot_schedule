@@ -1,7 +1,5 @@
 package com.wzrdmhm.telegram_bot.dto;
 
-import org.apache.catalina.util.ParameterMap;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,8 +12,9 @@ public class Command {
         this.parameters = new HashMap<>();
     }
 
+    // Геттеры и сеттеры
     public CommandType getType() {
-        return getType();
+        return type;
     }
 
     public Map<String, String> getParameters() {
